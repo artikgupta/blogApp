@@ -1,0 +1,22 @@
+{
+  "name": "blogapp",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,green \"yarn dev:api\" \"yarn dev:web\"",
+    "dev:api": "yarn workspace @blogapp/api dev",
+    "dev:web": "yarn workspace @blogapp/web dev",
+    "build": "yarn build:api && yarn build:web",
+    "build:api": "yarn workspace @blogapp/api build",
+    "build:web": "yarn workspace @blogapp/web build",
+    "test": "yarn test:api && yarn test:web",
+    "test:api": "yarn workspace @blogapp/api test",
+    "test:web": "yarn workspace @blogapp/web test"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0",
+    "yarn": "^1.22.22"
+  }
+}
